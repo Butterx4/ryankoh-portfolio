@@ -110,14 +110,14 @@ window.SITE = {
       hidden: true, // TODO: unhide once the photo is in assets/img/so101/
       title: "SO-101 Robot Arm: Open-Source Build with LeRobot",
       subtitle: "Personal project · Hugging Face LeRobot × The Robot Studio",
-      date: "2026",
-      role: "Individual build",
+      date: "Sep 2026",
+      role: "Individual build · 2 arms",
       cover: "assets/img/so101/cover.webp",
-      summary: "3D printed, assembled, and configured the SO-101, Hugging Face's open-source robot arm: six serial bus servos, motor ID setup, and joint calibration with the LeRobot library.",
+      summary: "3D printed, assembled, and calibrated both arms of the SO-101, Hugging Face's open-source robot arm, then teleoperated the follower arm with the leader arm using the LeRobot library.",
       tags: ["Robotics", "3D printing", "Servos", "Python", "LeRobot"],
       blocks: [
         { type: "stats", items: [
-          { value: "6", label: "Feetech STS3215 servos" },
+          { value: "12", label: "Servos across both arms" },
           { value: "1 : 345", label: "Follower servo gearing" },
           { value: "16.5 kg·cm", label: "Stall torque per servo" },
           { value: "15%", label: "PLA+ infill" }
@@ -125,13 +125,14 @@ window.SITE = {
         { type: "text", heading: "Overview",
           body: [
             "The SO-101 is an open-source, low-cost robot arm designed by The Robot Studio with Hugging Face. It is built to work with LeRobot, Hugging Face's open-source Python library for AI robotics, and everything needed to make one is public: the STL files, the bill of materials, and the setup software.",
-            "I 3D printed the parts, assembled the arm, and set it up in LeRobot. The standard setup pairs a follower arm, which does the work, with a leader arm that a person moves by hand. LeRobot mirrors the leader's motion on the follower and can record those demonstrations to train a robot to do a task on its own."
+            "I 3D printed and assembled both arms of the standard setup: a follower arm, which does the work, and a leader arm that a person moves by hand. After setting up and calibrating them in LeRobot, I teleoperated the follower with the leader, so the follower mirrors every move of my hand in real time. The same setup can record those demonstrations to train the robot to do a task on its own."
           ]},
         { type: "list", heading: "Key takeaways", items: [
           "Dialing in FDM print settings and checking printer accuracy with fit gauges before printing structural parts",
           "Assembling a multi-joint arm around serial bus servos, with daisy-chained wiring to one controller board",
           "Configuring servo IDs and baud rates over a shared bus, written to each motor's EEPROM",
           "Calibrating joint ranges so position readings match between arms",
+          "Teleoperating a follower arm from a hand-moved leader arm in real time",
           "Working from open-source hardware and software documentation"
         ]},
         { type: "text", heading: "Printing the parts",
@@ -154,8 +155,10 @@ window.SITE = {
             "New servos all ship with the same ID, so they can't share a bus until each one is given its own. Using LeRobot's setup script, I connected one motor at a time, starting from the gripper, and wrote a unique ID and baud rate to each motor's EEPROM. Since that memory is non-volatile, this only has to be done once.",
             "Calibration comes next: move every joint to the middle of its range, then sweep each joint through its full range of motion. This maps raw encoder readings to consistent joint positions, which is what lets a leader arm drive a follower, and lets a policy trained on one SO-101 run on another. The leader uses lower gear ratios on most joints so it can be moved easily by hand while still holding its own weight."
           ]},
+        { type: "text", heading: "Teleoperation",
+          body: "With both arms calibrated, LeRobot reads the leader arm's joint positions and sends them to the follower many times per second. Moving the leader by hand drives the follower through the same motion, gripper included. Because the leader's servos are geared lower, it moves easily by hand but still holds its pose when I let go." },
         { type: "text", heading: "What's next",
-          body: "With the arm calibrated, the next steps are teleoperating it, recording demonstration datasets, and training an imitation-learning policy in LeRobot so the arm can do a simple pick-and-place task on its own." },
+          body: "The next step is recording demonstration datasets through teleoperation and training an imitation-learning policy in LeRobot, so the arm can do a simple pick-and-place task on its own." },
         { type: "list", heading: "Open-source resources", items: [
           '<a href="https://github.com/TheRobotStudio/SO-ARM100" target="_blank" rel="noopener">SO-ARM100 / SO-101 hardware repo</a>: STL files, bill of materials, and print settings',
           '<a href="https://huggingface.co/docs/lerobot/so101" target="_blank" rel="noopener">LeRobot SO-101 guide</a>: assembly, motor setup, and calibration',
