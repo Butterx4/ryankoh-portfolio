@@ -59,10 +59,9 @@ window.SITE = {
   // `position` is optional (CSS object-position, e.g. "top" or "50% 30%").
   // `scale` (optional, 1-100) shows the whole photo smaller in the frame, e.g. scale: 72.
   heroPhotos: [
-    { src: "assets/img/about/headshot.webp", alt: "Ryan Koh", scale: 72 },
-    { src: "assets/img/2fast2fail/photo-side.webp", alt: "The 2Fast2Fail drill-powered vehicle" },
-    { src: "assets/img/casting/cover.webp", alt: "Cast aluminum puzzle pieces" },
-    { src: "assets/img/2fast2fail/photo-3quarter.webp", alt: "2Fast2Fail three-quarter view" }
+    { src: "assets/img/about/ryan-night.webp", alt: "Ryan Koh", position: "50% 40%" },
+    { src: "assets/img/about/ryan-snowboarding.webp", alt: "Ryan snowboarding", position: "50% 30%" },
+    { src: "assets/img/pattern-labs/robots-dia.webp", alt: "Pattern Labs baggage robots at Denver International Airport", position: "40% 50%" }
   ],
 
   // Section order and titles on the home page. Remove a line to hide a section.
@@ -107,12 +106,12 @@ window.SITE = {
       id: "so101-arm",
       section: "projects",
       featured: true,
-      hidden: true, // TODO: unhide once the photo is in assets/img/so101/
       title: "SO-101 Robot Arm: Open-Source Build with LeRobot",
       subtitle: "Personal project · Hugging Face LeRobot × The Robot Studio",
       date: "Sep 2026",
       role: "Individual build · 2 arms",
       cover: "assets/img/so101/cover.webp",
+      coverPosition: "50% 35%",
       summary: "3D printed, assembled, and calibrated both arms of the SO-101, Hugging Face's open-source robot arm, then teleoperated the follower arm with the leader arm using the LeRobot library.",
       tags: ["Robotics", "3D printing", "Servos", "Python", "LeRobot"],
       blocks: [
@@ -387,6 +386,7 @@ window.SITE = {
       section: "experience",
       current: true,
       company: "Pattern Labs",
+      cover: "assets/img/pattern-labs/robots-dia.webp",
       title: "Robotics Field Operator / Test Engineer",
       date: "Jun 2026 – Present",
       location: "Erie, CO · Denver International Airport",

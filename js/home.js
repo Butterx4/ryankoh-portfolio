@@ -76,7 +76,8 @@
 
   const xp = (e) => `
     <div class="xp reveal${e.current ? " current" : ""}">
-      <a class="xp-card" href="${esc(entryUrl(e))}"${ext(e)}>
+      <a class="xp-card${e.cover ? " has-img" : ""}" href="${esc(entryUrl(e))}"${ext(e)}>
+        ${e.cover ? `<img class="xp-img" src="${esc(e.cover)}" alt="" loading="lazy" style="${e.coverPosition ? `object-position:${esc(e.coverPosition)}` : ""}"><div class="xp-body">` : ""}
         <div>
           <div class="xp-company">${esc(e.company || e.title)}${e.current ? '<span class="badge-now">Current</span>' : ""}</div>
           <div class="xp-role">${esc(e.company ? e.title : e.subtitle || "")}</div>
@@ -86,6 +87,7 @@
         ${awardsHTML(e)}
         ${tagsHTML(e, 5)}
         ${e.blocks && e.blocks.length ? `<span class="card-more">Details ${icon("arrow")}</span>` : ""}
+        ${e.cover ? "</div>" : ""}
       </a>
     </div>`;
 
