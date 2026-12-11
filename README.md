@@ -33,11 +33,11 @@ You almost never need to touch the HTML or JS. Everything you'd want to change i
    ```
    `position` is optional and controls which part of the photo stays in frame.
 
-### Add a project, internship, or personal project
+### Add a project or internship
 1. Make a folder `assets/img/<new-id>/` and put its images there.
 2. In `data/site.js`, copy an existing entry inside `entries` and change it. Key fields:
    - `id`: short, unique, no spaces (becomes the page URL: `project.html?id=<id>`)
-   - `section`: `"projects"`, `"experience"`, `"personal"`, or `"research"`
+   - `section`: `"projects"`, `"experience"`, or `"research"`
    - `title`, `date`, `summary`, `cover`, `tags`, `awards`, `featured`
    - `company`, `location`, `current: true`: for internships and jobs
    - `link`: makes the card open a file or URL directly instead of a detail page

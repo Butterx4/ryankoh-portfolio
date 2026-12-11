@@ -5,7 +5,7 @@
    See README.md for a step-by-step guide. Quick version:
 
    • Add a photo of yourself to the hero rotation  → add a line to heroPhotos
-   • Add a project, internship, or personal project → copy an entry in
+   • Add a project or internship                → copy an entry in
      `entries` below, give it a new unique `id`, and set its `section`
    • Hide something without deleting it            → add  hidden: true
 
@@ -68,10 +68,9 @@ window.SITE = {
   // Section order and titles on the home page. Remove a line to hide a section.
   // `nav` is the short name in the top menu. Empty sections hide themselves.
   sections: [
-    { id: "projects",   nav: "Projects",   title: "Engineering Projects",   label: "01 / Engineering" },
-    { id: "experience", nav: "Experience", title: "Experience",             label: "02 / Internships & Teams" },
-    { id: "personal",   nav: "Personal",   title: "Personal & Extracurricular", label: "03 / Beyond Class" },
-    { id: "research",   nav: "Research",   title: "Research & Technical Papers", label: "04 / Research" }
+    { id: "projects",   nav: "Projects",   title: "Projects",             label: "01 / Projects" },
+    { id: "experience", nav: "Experience", title: "Experience",           label: "02 / Internships & Teams" },
+    { id: "research",   nav: "Research",   title: "Research & Technical Papers", label: "03 / Research" }
   ],
 
   skills: [
@@ -89,7 +88,7 @@ window.SITE = {
                 role, company, link (opens a file/URL instead of a page),
                 hidden, blocks[] (the detail page content)
 
-     section: "projects" | "experience" | "personal" | "research"
+     section: "projects" | "experience" | "research"
 
      Detail-page block types (use any, in any order):
        { type: "stats",   items: [{ value, label }] }
@@ -103,7 +102,68 @@ window.SITE = {
        { type: "docs",    heading, groups: [{ title, files: [{ label, href }] }] }
      ------------------------------------------------------------------------ */
   entries: [
-    /* ======================= ENGINEERING PROJECTS ======================= */
+    /* ============================== PROJECTS ============================== */
+    {
+      id: "so101-arm",
+      section: "projects",
+      featured: true,
+      hidden: true, // TODO: unhide once the photo is in assets/img/so101/
+      title: "SO-101 Robot Arm: Open-Source Build with LeRobot",
+      subtitle: "Personal project · Hugging Face LeRobot × The Robot Studio",
+      date: "2026",
+      role: "Individual build",
+      cover: "assets/img/so101/cover.webp",
+      summary: "3D printed, assembled, and configured the SO-101, Hugging Face's open-source robot arm: six serial bus servos, motor ID setup, and joint calibration with the LeRobot library.",
+      tags: ["Robotics", "3D printing", "Servos", "Python", "LeRobot"],
+      blocks: [
+        { type: "stats", items: [
+          { value: "6", label: "Feetech STS3215 servos" },
+          { value: "1 : 345", label: "Follower servo gearing" },
+          { value: "16.5 kg·cm", label: "Stall torque per servo" },
+          { value: "15%", label: "PLA+ infill" }
+        ]},
+        { type: "text", heading: "Overview",
+          body: [
+            "The SO-101 is an open-source, low-cost robot arm designed by The Robot Studio with Hugging Face. It is built to work with LeRobot, Hugging Face's open-source Python library for AI robotics, and everything needed to make one is public: the STL files, the bill of materials, and the setup software.",
+            "I 3D printed the parts, assembled the arm, and set it up in LeRobot. The standard setup pairs a follower arm, which does the work, with a leader arm that a person moves by hand. LeRobot mirrors the leader's motion on the follower and can record those demonstrations to train a robot to do a task on its own."
+          ]},
+        { type: "list", heading: "Key takeaways", items: [
+          "Dialing in FDM print settings and checking printer accuracy with fit gauges before printing structural parts",
+          "Assembling a multi-joint arm around serial bus servos, with daisy-chained wiring to one controller board",
+          "Configuring servo IDs and baud rates over a shared bus, written to each motor's EEPROM",
+          "Calibrating joint ranges so position readings match between arms",
+          "Working from open-source hardware and software documentation"
+        ]},
+        { type: "text", heading: "Printing the parts",
+          body: [
+            "All the parts are printed in PLA+ on an FDM printer with a 0.4 mm nozzle at 0.2 mm layer height and 15% infill. Supports go everywhere except on slopes steeper than 45°, and never inside the horizontal screw holes, which need to stay clean for the fasteners.",
+            "Before printing the full set, the design includes small gauge prints that check printer accuracy against a real STS3215 servo. The servo pockets have to fit snugly, so getting this right first avoids reprinting whole parts later."
+          ]},
+        { type: "text", heading: "Assembly",
+          body: "Each joint is driven by a Feetech STS3215 serial bus servo. Assembly goes joint by joint from the base up: install the motor horns, seat each motor in its printed holder with M2×6 screws, then fasten the structural parts to the horns with M3×6 screws. The motors connect to each other with 3-pin cables in a daisy chain, and the first motor connects to a Waveshare bus servo adapter board, which takes 5 V power and talks to the computer over USB-C." },
+        { type: "table", heading: "Joints and motors", columns: ["Joint", "Motor ID", "Follower gearing", "Leader gearing"], rows: [
+          ["Shoulder pan", "1", "1/345", "1/191"],
+          ["Shoulder lift", "2", "1/345", "1/345"],
+          ["Elbow flex", "3", "1/345", "1/191"],
+          ["Wrist flex", "4", "1/345", "1/147"],
+          ["Wrist roll", "5", "1/345", "1/147"],
+          ["Gripper", "6", "1/345", "1/147"]
+        ]},
+        { type: "text", heading: "Motor setup and calibration",
+          body: [
+            "New servos all ship with the same ID, so they can't share a bus until each one is given its own. Using LeRobot's setup script, I connected one motor at a time, starting from the gripper, and wrote a unique ID and baud rate to each motor's EEPROM. Since that memory is non-volatile, this only has to be done once.",
+            "Calibration comes next: move every joint to the middle of its range, then sweep each joint through its full range of motion. This maps raw encoder readings to consistent joint positions, which is what lets a leader arm drive a follower, and lets a policy trained on one SO-101 run on another. The leader uses lower gear ratios on most joints so it can be moved easily by hand while still holding its own weight."
+          ]},
+        { type: "text", heading: "What's next",
+          body: "With the arm calibrated, the next steps are teleoperating it, recording demonstration datasets, and training an imitation-learning policy in LeRobot so the arm can do a simple pick-and-place task on its own." },
+        { type: "list", heading: "Open-source resources", items: [
+          '<a href="https://github.com/TheRobotStudio/SO-ARM100" target="_blank" rel="noopener">SO-ARM100 / SO-101 hardware repo</a>: STL files, bill of materials, and print settings',
+          '<a href="https://huggingface.co/docs/lerobot/so101" target="_blank" rel="noopener">LeRobot SO-101 guide</a>: assembly, motor setup, and calibration',
+          '<a href="https://github.com/huggingface/lerobot" target="_blank" rel="noopener">LeRobot library</a>: Hugging Face\'s open-source robotics software'
+        ]}
+      ]
+    },
+
     {
       id: "2fast2fail",
       section: "projects",
@@ -186,7 +246,7 @@ window.SITE = {
     {
       id: "casting",
       section: "projects",
-      featured: true,
+      featured: true, // only the first two featured projects get the wide row
       title: "Casting Puzzle Pieces: Aluminum Sand Casting",
       subtitle: "MCEN 4026 Lab · CU Boulder",
       date: "Fall 2026",
@@ -286,6 +346,38 @@ window.SITE = {
       ]
     },
 
+    {
+      id: "mate-rov",
+      section: "projects",
+      title: "MATE ROV Competition",
+      subtitle: "Singapore American School Robotics",
+      date: "2023",
+      role: "Mechanical Team Lead",
+      cover: "assets/img/mate-rov/cover.webp",
+      summary: "Co-led an underwater robotics team as Mechanical Team Lead: eight-thruster T-slot frame, claw, and electronics mount. Placed 8th of 29 at regionals.",
+      awards: ["8th of 29 teams · MATE ROV Regionals"],
+      tags: ["Leadership", "CAD", "Fabrication", "Arduino"],
+      blocks: [
+        { type: "split", src: "assets/img/mate-rov/cover.webp", caption: "Final ROV assembly (CAD)",
+          heading: "Overview",
+          body: "The MATE ROV Competition is an international underwater robotics competition where teams design and build a remotely operated vehicle for simulated underwater tasks, then present it to judges through a technical paper and poster. As a robotics team officer, I co-led our team as Mechanical Team Lead, with a view across the whole vehicle and a personal focus on CAD, fabrication, and assembly." },
+        { type: "list", heading: "Key takeaways", items: [
+          "Leading and dividing a team into module sub-teams",
+          "Frame CAD in aluminum T-slot with 3D-printed connectors",
+          "Designing four range-of-motion arms and the electronics mount",
+          "Making cost vs. reliability trade-offs from test results",
+          "Training 15+ students in CAD, fabrication, soldering, and Arduino"
+        ]},
+        { type: "text", heading: "Design approach",
+          body: [
+            "We chose an eight-thruster frame for maneuverability through redundancy, built from aluminum T-slot extrusion with 3D-printed connectors and thruster guards, a laser-cut and 3D-printed claw, and a Blue Robotics waterproof enclosure.",
+            "Our in-house 3-axis arm wasn't competition-ready, so we simplified to a lighter claw. Cheaper enclosures leaked under pressure in testing, so we kept the more reliable Blue Robotics one."
+          ]},
+        { type: "text", heading: "Results",
+          body: "We placed 8th of 29 teams at the regional competition with a fully functional ROV that met nearly all criteria." }
+      ]
+    },
+
     /* =========================== EXPERIENCE ============================= */
     {
       id: "pattern-labs",
@@ -348,39 +440,6 @@ window.SITE = {
           "Use computational fluid dynamics to analyze downforce from aerodynamic components",
           "Design and optimize aero components from test data to meet targets for weight, drag, downforce, acceleration, and steering"
         ]}
-      ]
-    },
-
-    /* ==================== PERSONAL & EXTRACURRICULAR ==================== */
-    {
-      id: "mate-rov",
-      section: "personal",
-      title: "MATE ROV Competition",
-      subtitle: "Singapore American School Robotics",
-      date: "2023",
-      role: "Mechanical Team Lead",
-      cover: "assets/img/mate-rov/cover.webp",
-      summary: "Co-led an underwater robotics team as Mechanical Team Lead: eight-thruster T-slot frame, claw, and electronics mount. Placed 8th of 29 at regionals.",
-      awards: ["8th of 29 teams · MATE ROV Regionals"],
-      tags: ["Leadership", "CAD", "Fabrication", "Arduino"],
-      blocks: [
-        { type: "split", src: "assets/img/mate-rov/cover.webp", caption: "Final ROV assembly (CAD)",
-          heading: "Overview",
-          body: "The MATE ROV Competition is an international underwater robotics competition where teams design and build a remotely operated vehicle for simulated underwater tasks, then present it to judges through a technical paper and poster. As a robotics team officer, I co-led our team as Mechanical Team Lead, with a view across the whole vehicle and a personal focus on CAD, fabrication, and assembly." },
-        { type: "list", heading: "Key takeaways", items: [
-          "Leading and dividing a team into module sub-teams",
-          "Frame CAD in aluminum T-slot with 3D-printed connectors",
-          "Designing four range-of-motion arms and the electronics mount",
-          "Making cost vs. reliability trade-offs from test results",
-          "Training 15+ students in CAD, fabrication, soldering, and Arduino"
-        ]},
-        { type: "text", heading: "Design approach",
-          body: [
-            "We chose an eight-thruster frame for maneuverability through redundancy, built from aluminum T-slot extrusion with 3D-printed connectors and thruster guards, a laser-cut and 3D-printed claw, and a Blue Robotics waterproof enclosure.",
-            "Our in-house 3-axis arm wasn't competition-ready, so we simplified to a lighter claw. Cheaper enclosures leaked under pressure in testing, so we kept the more reliable Blue Robotics one."
-          ]},
-        { type: "text", heading: "Results",
-          body: "We placed 8th of 29 teams at the regional competition with a fully functional ROV that met nearly all criteria." }
       ]
     },
 
