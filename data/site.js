@@ -60,8 +60,7 @@ window.SITE = {
   // `scale` (optional, 1-100) shows the whole photo smaller in the frame, e.g. scale: 72.
   heroPhotos: [
     { src: "assets/img/about/ryan-night.webp", alt: "Ryan Koh", position: "50% 40%" },
-    { src: "assets/img/about/ryan-snowboarding.webp", alt: "Ryan snowboarding", position: "50% 30%" },
-    { src: "assets/img/pattern-labs/robots-dia.webp", alt: "Pattern Labs baggage robots at Denver International Airport", position: "40% 50%" }
+    { src: "assets/img/about/ryan-snowboarding.webp", alt: "Ryan snowboarding", scale: 46 }
   ],
 
   // Section order and titles on the home page. Remove a line to hide a section.
