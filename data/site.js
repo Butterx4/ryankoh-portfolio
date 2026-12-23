@@ -59,7 +59,7 @@ window.SITE = {
   // `position` is optional (CSS object-position, e.g. "top" or "50% 30%").
   // `scale` (optional, 1-100) shows the whole photo smaller in the frame, e.g. scale: 72.
   heroPhotos: [
-    { src: "assets/img/about/ryan-night.webp", alt: "Ryan Koh", position: "50% 40%" },
+    { src: "assets/img/about/ryan-civic.webp", alt: "Ryan Koh sitting on a red Honda Civic", position: "58% 50%" },
     { src: "assets/img/about/ryan-snowboarding.webp", alt: "Ryan snowboarding", scale: 46 }
   ],
 

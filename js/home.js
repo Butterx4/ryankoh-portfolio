@@ -31,7 +31,6 @@
         ${photos.length > 1 ? `
         <div class="carousel-ui">
           <button class="carousel-btn" data-act="toggle" aria-label="Pause slideshow">${icon("pause")}</button>
-          <span class="carousel-caption" aria-live="polite">${esc(photos[0].alt || "")}</span>
           <div class="dots">${photos.map((p, i) => `<button class="dot${i === 0 ? " on" : ""}" aria-label="Show photo ${i + 1}"></button>`).join("")}</div>
         </div>` : ""}
       </div>
@@ -190,7 +189,7 @@
   /* ---------- hero carousel (wipe transition) ---------- */
   const slides = $$(".slide");
   if (slides.length > 1) {
-    const dots = $$(".dot"), cap = $(".carousel-caption"), toggle = $('[data-act="toggle"]');
+    const dots = $$(".dot"), toggle = $('[data-act="toggle"]');
     let cur = 0, busy = false, timer = null;
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const go = (n) => {
@@ -207,7 +206,6 @@
       if (reduce) done(); else next.addEventListener("animationend", done, { once: true });
       cur = n;
       dots.forEach((d, i) => d.classList.toggle("on", i === n));
-      cap.textContent = photos[n].alt || "";
     };
     const start = () => { stop(); timer = setInterval(() => go(cur + 1), 4200); toggle.innerHTML = icon("pause"); toggle.setAttribute("aria-label", "Pause slideshow"); };
     const stop = () => { clearInterval(timer); timer = null; toggle.innerHTML = icon("play"); toggle.setAttribute("aria-label", "Play slideshow"); };

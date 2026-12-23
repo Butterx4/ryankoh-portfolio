@@ -247,11 +247,6 @@ h1, h2, h3 { font-family: var(--font-head); line-height: 1.05; letter-spacing: -
 }
 .carousel-btn:hover { background: rgba(255, 255, 255, 0.18); }
 .carousel-btn svg { width: 15px; height: 15px; }
-.carousel-caption {
-  font-family: var(--font-mono); font-size: 0.7rem; color: rgba(255, 255, 255, 0.85);
-  letter-spacing: 0.04em; flex: 1; text-align: center;
-  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-}
 
 .scroll-cue {
   position: absolute; left: 50%; bottom: 1.4rem; transform: translateX(-50%);
